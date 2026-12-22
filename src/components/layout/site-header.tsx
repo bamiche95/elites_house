@@ -36,7 +36,7 @@ export function SiteHeader() {
       <header
         className={cn(
           "sticky top-0 z-[60] border-b border-line/80 bg-ivory/95 backdrop-blur transition-shadow",
-          elevated && "shadow-[0_12px_32px_-28px_rgba(23,17,14,0.55)]",
+          elevated && "shadow-[0_12px_32px_-28px_rgba(25,16,36,0.55)]",
         )}
       >
         <div className="container-luxe">
@@ -106,7 +106,7 @@ export function SiteHeader() {
               >
                 <ShoppingBag className="h-5 w-5" />
                 {hydrated && count > 0 ? (
-                  <span className="absolute -right-2 -top-2 flex h-4 min-w-4 items-center justify-center rounded-full bg-gold px-1 text-[0.6rem] font-semibold leading-none text-ink">
+                  <span className="absolute -right-2 -top-2 flex h-4 min-w-4 items-center justify-center rounded-full bg-gold-bright px-1 text-[0.6rem] font-semibold leading-none text-ink">
                     {count}
                   </span>
                 ) : null}

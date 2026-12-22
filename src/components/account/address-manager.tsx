@@ -172,7 +172,7 @@ export function AddressManager({ addresses }: { addresses: SavedAddress[] }) {
                   </p>
                 </div>
                 {address.isDefault ? (
-                  <span className="inline-flex items-center gap-1 border border-gold/40 bg-gold/10 px-2 py-1 text-[0.58rem] uppercase tracking-[0.12em] text-[#8a6535]">
+                  <span className="inline-flex items-center gap-1 border border-gold/40 bg-gold-bright/25 px-2 py-1 text-[0.58rem] uppercase tracking-[0.12em] text-gold">
                     <Star className="h-3 w-3" /> Default
                   </span>
                 ) : null}

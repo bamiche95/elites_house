@@ -40,6 +40,7 @@ export async function AnnouncementBar() {
           )}
         </p>
       </div>
+      <div className="brand-rule" />
     </div>
   );
 }

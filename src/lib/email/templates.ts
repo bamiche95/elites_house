@@ -91,7 +91,9 @@ export function emailLayout({
         <td class="email-wrap" align="center" style="padding:36px 12px;">
           <table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:${EMAIL_BRAND.width}px;background:${C.ivory};border:1px solid ${C.line};">
             <tr>
-              <td height="4" style="height:4px;background:${C.gold};font-size:0;line-height:0;">&nbsp;</td>
+              <td width="33%" height="4" style="width:33.33%;height:4px;background:${C.goldBright};font-size:0;line-height:0;">&nbsp;</td>
+              <td width="34%" height="4" style="width:33.34%;height:4px;background:${C.rose};font-size:0;line-height:0;">&nbsp;</td>
+              <td width="33%" height="4" style="width:33.33%;height:4px;background:${C.orchid};font-size:0;line-height:0;">&nbsp;</td>
             </tr>
             <tr>
               <td class="email-header" style="padding:36px 40px 24px;text-align:center;border-bottom:1px solid ${C.line};">
@@ -145,7 +147,7 @@ export function emailLayout({
                   }
                   <a href="${SITE}/contact" style="${footerLink}">Contact the atelier</a>
                 </p>
-                <p style="margin:0;padding-top:14px;border-top:1px solid ${C.line};font-size:11px;line-height:1.6;color:#9a8877;">
+                <p style="margin:0;padding-top:14px;border-top:1px solid ${C.line};font-size:11px;line-height:1.6;color:${C.muted};">
                   &copy; ${year} ${escapeHtml(BRAND)}. All rights reserved.<br />
                   ${escapeHtml(siteConfig.tagline)}.
                 </p>

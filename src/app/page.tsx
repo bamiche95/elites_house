@@ -64,7 +64,7 @@ export default async function HomePage() {
             <p className="eyebrow">{hero?.badge ?? "The Autumn Edit"}</p>
             <h1 className="mt-4 font-display text-[2.7rem] leading-[1.04] text-espresso sm:text-6xl lg:text-[4.1rem]">
               Hair that behaves{" "}
-              <span className="italic text-gold">like your own.</span>
+              <span className="italic text-brand-gradient">like your own.</span>
             </h1>
             <p className="mt-6 max-w-md text-sm leading-relaxed text-mocha sm:text-base">
               {hero?.body ??

@@ -36,10 +36,10 @@ export function StripePaymentForm({
       appearance: {
         theme: "stripe",
         variables: {
-          colorPrimary: "#17110e",
-          colorBackground: "#fbf7f1",
-          colorText: "#2a1f18",
-          colorDanger: "#a13a35",
+          colorPrimary: "#191024",
+          colorBackground: "#fcf9f6",
+          colorText: "#2c1c38",
+          colorDanger: "#a8323e",
           fontFamily: "system-ui, -apple-system, Segoe UI, sans-serif",
           borderRadius: "0px",
           spacingUnit: "4px",

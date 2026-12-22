@@ -163,7 +163,7 @@ export function ShopFilters() {
         <SlidersHorizontal className="h-4 w-4" />
         Filters
         {activeCount > 0 ? (
-          <span className="ml-1 flex h-4 w-4 items-center justify-center rounded-full bg-gold text-[0.6rem] text-ink">
+          <span className="ml-1 flex h-4 w-4 items-center justify-center rounded-full bg-gold-bright text-[0.6rem] text-ink">
             {activeCount}
           </span>
         ) : null}

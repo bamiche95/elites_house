@@ -13,7 +13,8 @@ const columns = [
 
 export function SiteFooter({ contact }: { contact: StoreContact }) {
   return (
-    <footer className="mt-24 border-t border-line bg-cream">
+    <footer className="mt-24 bg-cream">
+      <div className="brand-rule" />
       <div className="container-luxe py-16">
         <div className="grid gap-12 lg:grid-cols-[1.2fr_2fr]">
           <div>

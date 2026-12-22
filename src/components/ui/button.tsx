@@ -10,8 +10,8 @@ const base =
   "inline-flex items-center justify-center gap-2 whitespace-nowrap font-sans text-[0.7rem] font-semibold uppercase tracking-[0.18em] transition-all duration-200 disabled:pointer-events-none disabled:opacity-50";
 
 const variants: Record<ButtonVariant, string> = {
-  primary: "bg-ink text-ivory hover:bg-espresso",
-  gold: "bg-gold text-ink hover:bg-gold-soft",
+  primary: "bg-ink text-ivory hover:bg-orchid-deep",
+  gold: "bg-gold-bright text-ink hover:bg-gold-soft",
   outline: "border border-line bg-transparent text-espresso hover:border-ink hover:bg-cream",
   ghost: "text-espresso hover:bg-cream",
   danger: "bg-danger text-white hover:bg-danger/90",

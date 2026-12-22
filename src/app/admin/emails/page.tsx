@@ -177,7 +177,7 @@ export default async function AdminEmailsPage({
                     Sample data
                   </span>
                 </div>
-                <div className="overflow-hidden border border-line bg-ivory shadow-[0_24px_50px_-42px_rgba(23,17,14,0.65)]">
+                <div className="overflow-hidden border border-line bg-ivory shadow-[0_24px_50px_-42px_rgba(25,16,36,0.65)]">
                   <div className="flex items-center gap-2 border-b border-line bg-cream px-3 py-2">
                     <span className="flex gap-1" aria-hidden="true">
                       <span className="h-1.5 w-1.5 rounded-full bg-sand" />

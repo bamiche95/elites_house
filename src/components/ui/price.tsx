@@ -60,7 +60,7 @@ export function RatingStars({
             height={size}
             className={
               index < Math.round(rating)
-                ? "fill-gold text-gold"
+                ? "fill-gold-bright text-gold"
                 : "fill-transparent text-line"
             }
           />

@@ -13,20 +13,36 @@ const root = process.cwd();
 const iconDir = path.join(root, "public", "icons");
 const imageDir = path.join(root, "public", "images");
 
+/**
+ * Logo-derived brand palette: crown gold, copper, wordmark rose and wreath
+ * orchid over ivory and aubergine. Mirrors the `@theme` tokens in
+ * `src/app/globals.css`.
+ */
+const BRAND = {
+  ink: "#191024",
+  ivory: "#fcf9f6",
+  goldBright: "#f5d01b",
+  goldSoft: "#ecd06a",
+  copper: "#e0a24a",
+  rose: "#c8575f",
+  orchid: "#a61cc9",
+  orchidDeep: "#7c1596",
+};
+
 const palettes = {
-  bundles: { from: "#241a15", to: "#5c4130", accent: "#d3ac74", label: "Bundles" },
-  wigs: { from: "#1a1210", to: "#3d2a23", accent: "#e2c49b", label: "Wigs" },
-  closures: { from: "#2b1e18", to: "#513a2c", accent: "#c9a679", label: "Closures" },
-  frontals: { from: "#14100e", to: "#352520", accent: "#eed6b3", label: "Frontals" },
-  accessories: { from: "#3a2a22", to: "#7a5c46", accent: "#f0dcbd", label: "Accessories" },
-  hero: { from: "#171110", to: "#3a2a22", accent: "#d9b98b", label: "Human Hair Atelier" },
-  promo: { from: "#2a201a", to: "#6c5140", accent: "#e3c69b", label: "The Bundle Edit" },
-  p1: { from: "#201713", to: "#4a3325", accent: "#d7b184", label: "Bone Straight" },
-  p2: { from: "#1d1512", to: "#463026", accent: "#e0bd93", label: "Body Wave" },
-  p3: { from: "#221814", to: "#4f3629", accent: "#c9a276", label: "Kinky Curly" },
-  p4: { from: "#191210", to: "#3c2a21", accent: "#e6c9a2", label: "Deep Wave" },
-  p5: { from: "#241b16", to: "#57402f", accent: "#d3ad7c", label: "Loose Wave" },
-  p6: { from: "#1b1411", to: "#41302a", accent: "#ecd0a8", label: "HD Lace" },
+  bundles: { from: "#1c1029", to: "#4b2166", accent: BRAND.goldBright, label: "Bundles" },
+  wigs: { from: "#150c1f", to: "#341a4d", accent: BRAND.goldSoft, label: "Wigs" },
+  closures: { from: "#22122f", to: "#592372", accent: BRAND.copper, label: "Closures" },
+  frontals: { from: "#120a1a", to: "#2e1745", accent: BRAND.rose, label: "Frontals" },
+  accessories: { from: "#2a1338", to: "#6b2a8a", accent: BRAND.goldBright, label: "Accessories" },
+  hero: { from: "#191024", to: "#4c1f63", accent: BRAND.goldBright, label: "Human Hair Atelier" },
+  promo: { from: "#2a1130", to: "#7c1596", accent: BRAND.goldSoft, label: "The Bundle Edit" },
+  p1: { from: "#1a1027", to: "#45205f", accent: BRAND.goldBright, label: "Bone Straight" },
+  p2: { from: "#160d21", to: "#3b1b55", accent: BRAND.goldSoft, label: "Body Wave" },
+  p3: { from: "#1e112c", to: "#51246b", accent: BRAND.rose, label: "Kinky Curly" },
+  p4: { from: "#130b1c", to: "#31184a", accent: BRAND.copper, label: "Deep Wave" },
+  p5: { from: "#241334", to: "#5f2880", accent: BRAND.goldBright, label: "Loose Wave" },
+  p6: { from: "#170e23", to: "#3e1d59", accent: BRAND.goldSoft, label: "HD Lace" },
 };
 
 const strands = (accent, seed = 1) => {
@@ -78,9 +94,9 @@ function artSvg({ id, width, height, from, to, accent, label = "", compact = fal
   <rect x="${pad / 2}" y="${pad / 2}" width="${width - pad}" height="${height - pad}" fill="none" stroke="${accent}" stroke-opacity="0.28" />
   ${
     compact
-      ? `<text x="50%" y="53%" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="${type}" fill="${accent}" letter-spacing="${Math.round(width * 0.02)}">LT</text>`
+      ? `<text x="50%" y="53%" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="${type}" fill="${accent}" letter-spacing="${Math.round(width * 0.02)}">EH</text>`
       : `<text x="${pad}" y="${height - pad - type * 1.6}" font-family="ui-sans-serif, 'Segoe UI', Arial, sans-serif" font-size="${eyebrow}" letter-spacing="${Math.round(eyebrow * 0.42)}" fill="${accent}" opacity="0.85">THE ELITES HOUSE</text>
-  <text x="${pad}" y="${height - pad - type * 0.35}" font-family="Georgia, 'Times New Roman', serif" font-size="${type}" fill="#fbf7f1">${label}</text>`
+  <text x="${pad}" y="${height - pad - type * 0.35}" font-family="Georgia, 'Times New Roman', serif" font-size="${type}" fill="${BRAND.ivory}">${label}</text>`
   }
 </svg>`;
 }
@@ -117,8 +133,8 @@ async function main() {
   await render("icon-maskable-512.png", iconDir, {
     ...iconBase,
     id: "maskable",
-    from: "#17110e",
-    to: "#2a1f18",
+    from: BRAND.ink,
+    to: BRAND.orchidDeep,
   });
   await render("apple-touch-icon.png", iconDir, {
     ...iconBase,

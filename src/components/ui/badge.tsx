@@ -3,11 +3,11 @@ import { cn } from "@/lib/utils";
 
 const tones: Record<BadgeTone, string> = {
   neutral: "border-line bg-cream text-mocha",
-  gold: "border-gold/40 bg-gold/15 text-[#8a6535]",
+  gold: "border-gold/40 bg-gold-bright/25 text-gold",
   success: "border-success/25 bg-success/10 text-success",
-  warning: "border-amber-300/60 bg-amber-100 text-amber-800",
+  warning: "border-warning/30 bg-warning/10 text-warning",
   danger: "border-danger/25 bg-danger/10 text-danger",
-  info: "border-blue-200 bg-blue-50 text-blue-700",
+  info: "border-orchid/30 bg-orchid/10 text-orchid",
   outline: "border-ink/25 bg-transparent text-espresso",
 };
 

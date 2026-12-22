@@ -127,7 +127,7 @@ export default async function AdminProductsPage({
                         stock === 0
                           ? "text-xs text-danger"
                           : stock <= 5
-                            ? "text-xs text-[#8a6535]"
+                            ? "text-xs text-gold"
                             : "text-xs text-mocha"
                       }
                     >
