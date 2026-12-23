@@ -1,6 +1,8 @@
 import Image from "next/image";
 import type { ReactNode } from "react";
 
+import { LogoMark } from "@/components/ui/logo-mark";
+
 export function AuthShell({
   eyebrow,
   title,
@@ -17,6 +19,7 @@ export function AuthShell({
   return (
     <div className="container-luxe grid gap-12 py-12 lg:grid-cols-2 lg:items-center lg:py-16">
       <div className="mx-auto w-full max-w-md">
+        <LogoMark priority sizes="72px" className="mb-4 h-16 w-16" />
         <p className="eyebrow">{eyebrow}</p>
         <h1 className="mt-3 font-display text-4xl leading-tight text-espresso">{title}</h1>
         <p className="mt-3 text-sm leading-relaxed text-mocha">{description}</p>

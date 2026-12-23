@@ -7,6 +7,7 @@ import { useEffect, useState } from "react";
 
 import { CartDrawer } from "@/components/cart/cart-drawer";
 import { SearchDialog } from "@/components/search/search-dialog";
+import { LogoMark } from "@/components/ui/logo-mark";
 import { selectCartCount, useCartStore } from "@/lib/cart-store";
 import { mainNav, siteConfig } from "@/lib/constants";
 import { cn } from "@/lib/utils";
@@ -41,16 +42,23 @@ export function SiteHeader() {
       >
         <div className="container-luxe">
           <div className="grid h-20 grid-cols-[auto_1fr_auto] items-center gap-4 lg:grid-cols-[1fr_auto_1fr]">
-              <Link
+            <Link
               href="/"
               aria-label={`${siteConfig.name} home`}
-              className="justify-self-center text-center"
+              className="flex items-center gap-2 justify-self-center text-center sm:gap-3"
             >
-              <span className="font-display text-2xl uppercase tracking-[0.24em] text-espresso sm:text-[1.7rem]">
-                {siteConfig.name}
-              </span>
-              <span className="mt-0.5 hidden text-[0.55rem] uppercase tracking-[0.34em] text-gold sm:block">
-                Human Hair Atelier
+              <LogoMark
+                priority
+                sizes="56px"
+                className="h-10 w-10 sm:h-11 sm:w-11 lg:h-12 lg:w-12"
+              />
+              <span className="flex flex-col items-center">
+                <span className="font-display text-[1.15rem] uppercase tracking-[0.24em] text-espresso sm:whitespace-nowrap sm:text-2xl lg:text-[1.35rem] lg:tracking-[0.16em] xl:text-[1.7rem] xl:tracking-[0.24em]">
+                  {siteConfig.name}
+                </span>
+                <span className="mt-0.5 hidden text-[0.55rem] uppercase tracking-[0.34em] text-gold sm:block">
+                  Human Hair Atelier
+                </span>
               </span>
             </Link>
             <div className="flex items-center gap-6">
@@ -64,7 +72,7 @@ export function SiteHeader() {
                 {mobileOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
               </button>
 
-              <nav aria-label="Main" className="hidden items-center gap-7 lg:flex">
+              <nav aria-label="Main" className="hidden items-center gap-7 lg:flex lg:gap-4 xl:gap-7">
                 {mainNav.slice(0, 6).map((item) => (
                   <Link
                     key={item.href}

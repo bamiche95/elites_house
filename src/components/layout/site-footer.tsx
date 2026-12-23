@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Clock, Mail, MapPin, Phone } from "lucide-react";
 
 import { NewsletterForm } from "@/components/marketing/newsletter-form";
+import { LogoMark } from "@/components/ui/logo-mark";
 import { footerNav, siteConfig } from "@/lib/constants";
 import { telHref, type StoreContact } from "@/lib/store-settings";
 
@@ -18,8 +19,11 @@ export function SiteFooter({ contact }: { contact: StoreContact }) {
       <div className="container-luxe py-16">
         <div className="grid gap-12 lg:grid-cols-[1.2fr_2fr]">
           <div>
-            <Link href="/" className="font-display text-2xl uppercase tracking-[0.24em] text-espresso">
-              {siteConfig.name}
+            <Link href="/" className="inline-flex items-center gap-3">
+              <LogoMark sizes="56px" className="h-12 w-12" />
+              <span className="font-display text-2xl uppercase tracking-[0.24em] text-espresso">
+                {siteConfig.name}
+              </span>
             </Link>
             <p className="mt-4 max-w-sm text-sm leading-relaxed text-mocha">
              No. 1 luxury hair, haircare and hair accessories destination. We are a team of hair enthusiasts, stylists and product experts who are passionate about helping you achieve your best hair yet.

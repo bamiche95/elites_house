@@ -14,20 +14,23 @@ const iconDir = path.join(root, "public", "icons");
 const imageDir = path.join(root, "public", "images");
 
 /**
- * Logo-derived brand palette: crown gold, copper, wordmark rose and wreath
- * orchid over ivory and aubergine. Mirrors the `@theme` tokens in
- * `src/app/globals.css`.
+ * Palette sampled from the brand logo (public/brand/logo-emblem.png): crown gold,
+ * copper, rose and wreath orchid over ivory and aubergine. Mirrors the `@theme`
+ * tokens in `src/app/globals.css`.
  */
 const BRAND = {
   ink: "#191024",
   ivory: "#fcf9f6",
-  goldBright: "#f5d01b",
-  goldSoft: "#ecd06a",
-  copper: "#e0a24a",
-  rose: "#c8575f",
-  orchid: "#a61cc9",
-  orchidDeep: "#7c1596",
+  goldBright: "#eece27",
+  goldSoft: "#e8ce55",
+  copper: "#d99f52",
+  rose: "#cc8165",
+  orchid: "#9800cb",
+  orchidDeep: "#7a00a3",
 };
+
+/** Crown + "E" + wreath emblem cropped from the supplied logo (512x512, transparent). */
+const emblemFile = path.join(root, "public", "brand", "logo-emblem.png");
 
 const palettes = {
   bundles: { from: "#1c1029", to: "#4b2166", accent: BRAND.goldBright, label: "Bundles" },
@@ -36,7 +39,7 @@ const palettes = {
   frontals: { from: "#120a1a", to: "#2e1745", accent: BRAND.rose, label: "Frontals" },
   accessories: { from: "#2a1338", to: "#6b2a8a", accent: BRAND.goldBright, label: "Accessories" },
   hero: { from: "#191024", to: "#4c1f63", accent: BRAND.goldBright, label: "Human Hair Atelier" },
-  promo: { from: "#2a1130", to: "#7c1596", accent: BRAND.goldSoft, label: "The Bundle Edit" },
+  promo: { from: "#2a1130", to: BRAND.orchidDeep, accent: BRAND.goldSoft, label: "The Bundle Edit" },
   p1: { from: "#1a1027", to: "#45205f", accent: BRAND.goldBright, label: "Bone Straight" },
   p2: { from: "#160d21", to: "#3b1b55", accent: BRAND.goldSoft, label: "Body Wave" },
   p3: { from: "#1e112c", to: "#51246b", accent: BRAND.rose, label: "Kinky Curly" },
@@ -62,13 +65,21 @@ const strands = (accent, seed = 1) => {
   return lines.join("");
 };
 
-function artSvg({ id, width, height, from, to, accent, label = "", compact = false }) {
+function artSvg({ id, width, height, from, to, accent, label = "", compact = false, monogram = true }) {
   const gradId = `bg-${id}`;
   const glowId = `glow-${id}`;
   const noiseId = `noise-${id}`;
   const type = compact ? Math.round(width * 0.2) : Math.round(width * 0.075);
   const eyebrow = compact ? 0 : Math.round(width * 0.017);
   const pad = Math.round(width * 0.07);
+  // Compact art is icon art: either the legacy "EH" monogram or, when the emblem
+  // overlay is composited on top, no lettering at all.
+  const wordmark = compact
+    ? monogram
+      ? `<text x="50%" y="53%" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="${type}" fill="${accent}" letter-spacing="${Math.round(width * 0.02)}">EH</text>`
+      : ""
+    : `<text x="${pad}" y="${height - pad - type * 1.6}" font-family="ui-sans-serif, 'Segoe UI', Arial, sans-serif" font-size="${eyebrow}" letter-spacing="${Math.round(eyebrow * 0.42)}" fill="${accent}" opacity="0.85">THE ELITES HOUSE</text>
+  <text x="${pad}" y="${height - pad - type * 0.35}" font-family="Georgia, 'Times New Roman', serif" font-size="${type}" fill="${BRAND.ivory}">${label}</text>`;
 
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}">
   <defs>
@@ -92,12 +103,7 @@ function artSvg({ id, width, height, from, to, accent, label = "", compact = fal
   <g opacity="0.95">${strands(accent, id.length + 3)}</g>
   <rect width="${width}" height="${height}" filter="url(#${noiseId})" opacity="0.06" />
   <rect x="${pad / 2}" y="${pad / 2}" width="${width - pad}" height="${height - pad}" fill="none" stroke="${accent}" stroke-opacity="0.28" />
-  ${
-    compact
-      ? `<text x="50%" y="53%" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="${type}" fill="${accent}" letter-spacing="${Math.round(width * 0.02)}">EH</text>`
-      : `<text x="${pad}" y="${height - pad - type * 1.6}" font-family="ui-sans-serif, 'Segoe UI', Arial, sans-serif" font-size="${eyebrow}" letter-spacing="${Math.round(eyebrow * 0.42)}" fill="${accent}" opacity="0.85">THE ELITES HOUSE</text>
-  <text x="${pad}" y="${height - pad - type * 0.35}" font-family="Georgia, 'Times New Roman', serif" font-size="${type}" fill="${BRAND.ivory}">${label}</text>`
-  }
+  ${wordmark}
 </svg>`;
 }
 
@@ -114,12 +120,45 @@ async function render(name, dir, svgOpts) {
   return file;
 }
 
+/**
+ * Renders `artSvg` art with the brand emblem composited on top. `scale` is the
+ * emblem's share of the shortest side; `left`/`top` are fractions of the free
+ * space around it (0 = flush with the leading edge, 0.5 = centred, 1 = trailing).
+ * Sizing by fraction keeps the 2x supersampled output in proportion.
+ */
+async function renderWithEmblem(name, dir, svgOpts, { scale, left = 0.5, top = 0.5 }) {
+  const canvas = await sharp(Buffer.from(artSvg(svgOpts)), { density: 144 }).png().toBuffer();
+  const base = await sharp(canvas).metadata();
+  const size = Math.round(Math.min(base.width, base.height) * scale);
+  const mark = await sharp(emblemFile)
+    .resize({ width: size, height: size, fit: "inside" })
+    .png()
+    .toBuffer();
+  const meta = await sharp(mark).metadata();
+  const file = path.join(dir, name);
+  const pipeline = sharp(canvas).composite([
+    {
+      input: mark,
+      left: Math.round((base.width - meta.width) * left),
+      top: Math.round((base.height - meta.height) * top),
+    },
+  ]);
+  if (name.endsWith(".jpg")) {
+    await pipeline.jpeg({ quality: 82, mozjpeg: true, progressive: true }).toFile(file);
+  } else {
+    await pipeline.png({ quality: 92 }).toFile(file);
+  }
+  return file;
+}
+
 async function main() {
   await mkdir(iconDir, { recursive: true });
   await mkdir(imageDir, { recursive: true });
 
   const p = palettes;
 
+  // Icons put the brand emblem over the aubergine gradient. `compact` + `monogram:
+  // false` drops the legacy "EH" monogram so the emblem is the only mark.
   const iconBase = {
     id: "icon",
     width: 512,
@@ -127,22 +166,29 @@ async function main() {
     ...p.bundles,
     label: "",
     compact: true,
+    monogram: false,
   };
-  await render("icon-512.png", iconDir, iconBase);
-  await render("icon-192.png", iconDir, { ...iconBase, width: 192, height: 192 });
-  await render("icon-maskable-512.png", iconDir, {
-    ...iconBase,
-    id: "maskable",
-    from: BRAND.ink,
-    to: BRAND.orchidDeep,
-  });
-  await render("apple-touch-icon.png", iconDir, {
-    ...iconBase,
-    id: "apple",
-    width: 180,
-    height: 180,
-  });
-  await render("favicon-32.png", iconDir, { ...iconBase, id: "favicon", width: 32, height: 32 });
+  await renderWithEmblem("icon-512.png", iconDir, iconBase, { scale: 0.78 });
+  await renderWithEmblem("icon-192.png", iconDir, { ...iconBase, width: 192, height: 192 }, { scale: 0.78 });
+  await renderWithEmblem(
+    "icon-maskable-512.png",
+    iconDir,
+    { ...iconBase, id: "maskable", from: BRAND.ink, to: BRAND.orchidDeep },
+    // The wreath must sit inside the maskable safe circle (80% of the canvas).
+    { scale: 0.72 },
+  );
+  await renderWithEmblem(
+    "apple-touch-icon.png",
+    iconDir,
+    { ...iconBase, id: "apple", width: 180, height: 180 },
+    { scale: 0.78 },
+  );
+  await renderWithEmblem(
+    "favicon-32.png",
+    iconDir,
+    { ...iconBase, id: "favicon", width: 32, height: 32 },
+    { scale: 0.94 },
+  );
 
   for (const key of ["bundles", "wigs", "closures", "frontals", "accessories"]) {
     await render(`collection-${key}.jpg`, imageDir, {
@@ -164,13 +210,19 @@ async function main() {
 
   await render("hero.jpg", imageDir, { id: "hero", width: 1600, height: 1200, ...p.hero });
   await render("promo.jpg", imageDir, { id: "promo", width: 1600, height: 1000, ...p.promo });
-  await render("og-default.jpg", imageDir, {
-    id: "og",
-    width: 1200,
-    height: 630,
-    ...p.hero,
-    label: "Luxury Human Hair",
-  });
+  await renderWithEmblem(
+    "og-default.jpg",
+    imageDir,
+    {
+      id: "og",
+      width: 1200,
+      height: 630,
+      ...p.hero,
+      label: "Luxury Human Hair",
+    },
+    // Top-right, clear of the wordmark that sits on the bottom-left baseline.
+    { scale: 0.46, left: 0.905, top: 0.25 },
+  );
   await render("about-atelier.jpg", imageDir, {
     id: "about",
     width: 1400,

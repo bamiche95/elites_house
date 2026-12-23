@@ -4,8 +4,10 @@
   --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --font-display: "Cormorant Garamond", "Playfair Display", Georgia, "Times New Roman", serif;
 
-  /* Palette derived from the brand logo: crown gold (#f5d01b), copper (#e0a24a),
-     wordmark rose (#c8575f) and wreath orchid (#a61cc9) over ivory and aubergine.
+  /* Palette sampled from the brand logo (public/brand/logo-emblem.png): crown gold
+     (#e6c22f, highlight #fefe01), copper (#d99f52), rose (#cc8165) and wreath
+     orchid (#9800cb, shade #ad369f) over ivory and aubergine. The tokens mirror
+     that sampling; --color-gold stays the darker, text-safe gold.
      Legacy token names (gold, espresso, mocha) are kept so every existing utility
      re-themes automatically. */
   --color-ivory: #fcf9f6;
@@ -16,12 +18,12 @@
   --color-espresso: #2c1c38;
   --color-mocha: #6d5b76;
   --color-gold: #96690a;
-  --color-gold-soft: #ecd06a;
-  --color-gold-bright: #f5d01b;
-  --color-copper: #e0a24a;
-  --color-rose: #c8575f;
-  --color-orchid: #a61cc9;
-  --color-orchid-deep: #7c1596;
+  --color-gold-soft: #e8ce55;
+  --color-gold-bright: #eece27;
+  --color-copper: #d99f52;
+  --color-rose: #cc8165;
+  --color-orchid: #9800cb;
+  --color-orchid-deep: #7a00a3;
   --color-blush: #f8e9f1;
   --color-success: #2f6b4f;
   --color-warning: #a35a12;
